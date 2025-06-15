@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daggerheart Stat Block Generator</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Daggerheart Stat Block Generator</h1>
+
+    <!-- MODE SELECTOR -->
+    <label for="mode">Choose Stat Block Type</label>
+    <select id="mode">
+      <option value="adversary">Adversary</option>
+      <option value="environment">Environment</option>
+    </select>
+
+    <!-- ADVERSARY FORM -->
+    <form id="adversaryForm" class="form-section">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="e.g. Jagged Knife Bandit" />
+
+      <label for="tier">Tier & Type</label>
+      <input type="text" id="tier" placeholder="e.g. Tier 1 Standard" />
+
+      <label for="description">Description</label>
+      <textarea id="description" placeholder="e.g. A cunning criminal..."></textarea>
+
+      <label for="motives">Motives & Tactics</label>
+      <textarea id="motives" placeholder="e.g. Escape, profit..."></textarea>
+
+      <label for="difficulty">Difficulty</label>
+      <input type="text" id="difficulty" placeholder="e.g. Moderate" />
+
+      <label for="thresholds">Thresholds</label>
+      <input type="text" id="thresholds" placeholder="e.g. 8/14" />
+
+      <label for="hp">HP</label>
+      <input type="text" id="hp" placeholder="e.g. 12" />
+
+      <label for="stress">Stress</label>
+      <input type="text" id="stress" placeholder="e.g. 3" />
+
+      <label for="attack">Attack</label>
+      <textarea id="attack" placeholder="e.g. Dagger Slash - d6 damage..."></textarea>
+
+      <label for="defense">Defense</label>
+      <textarea id="defense" placeholder="e.g. Leather Armor - soak 1..."></textarea>
+
+      <div id="features"></div>
+      <button type="button" id="addFeature">+ Add Feature</button>
+
+      <div class="form-actions">
+            <button type="button" id="generateAdv">Generate Markdown</button>
+            <button type="button" id="downloadAdv">Download .md</button>
+            <button type="button" id="clearAdv">Clear</button>
+        </div>
+    </form>
+
+    <!-- ENVIRONMENT FORM -->
+    <form id="environmentForm" class="form-section" style="display: none;">
+      <label for="env-name">Name</label>
+      <input type="text" id="env-name" placeholder="e.g. Cursed Swamp" />
+
+      <label for="env-description">Description</label>
+      <textarea id="env-description" placeholder="e.g. A haunting marsh teeming with undead..."></textarea>
+
+      <label for="env-tier">Tier</label>
+      <input type="text" id="env-tier" placeholder="e.g. Tier 2" />
+
+      <label for="env-tags">Tags</label>
+      <input type="text" id="env-tags" placeholder="e.g. Undead, Swamp, Toxic" />
+
+      <label for="env-danger">Danger</label>
+      <textarea id="env-danger" placeholder="e.g. Quicksand pits, sudden undead ambushes..."></textarea>
+
+      <label for="env-reward">Reward</label>
+      <textarea id="env-reward" placeholder="e.g. Ancient relic guarded by a cursed spirit..."></textarea>
+
+      <div id="env-features"></div>
+      <button type="button" id="addEnvFeature">+ Add Feature</button>
+
+    <div class="form-actions">
+        <button type="button" id="generateEnv">Generate Markdown</button>
+        <button type="button" id="downloadEnv">Download .md</button>
+        <button type="button" id="clearEnv">Clear</button>
+    </div>
+    </form>
+
+  <div class="container">
+    <h2>Markdown Output</h2>
+    <pre id="output"></pre>
+  </div>
+</body>
+</html>
