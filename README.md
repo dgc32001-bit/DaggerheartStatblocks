@@ -1,35 +1,34 @@
-# 📘 Daggerheart Stat Block Generator
+# Daggerheart Stat Block Generator
 
 **DaggerheartStatsBlocks** is a simple, accessible, and mobile-friendly web tool that helps GMs (Game Masters) create formatted Markdown stat blocks for **Adversaries** and **Environments** in [Daggerheart](https://daggerheart.com/). Designed for quick creation and easy integration with tools like **Obsidian**, this app generates clean, ready-to-copy markdown directly in the browser—no downloads or installations required.
 
 ---
 
-## 🚀 Features
+## Features
 
-- ✍️ Generate **Adversary** and **Environment** stat blocks with all official formatting.
+- Generate **Adversary** and **Environment** stat blocks with all official formatting.
     
-- 📄 Output is displayed directly on the page in Markdown format for copy-pasting into Obsidian or any Markdown-based app.
+- Output is displayed directly on the page in Markdown format for copy-pasting into Obsidian or any Markdown-based app.
     
-- 🌙 Fully responsive and **dark-mode friendly** UI.
+- Fully responsive and **dark-mode friendly** UI.
     
-- 🔁 Toggle between **Adversary** and **Environment** creation forms.
+- Toggle between **Adversary** and **Environment** creation forms.
     
-- 🔘 Includes a **Clear** button to reset all fields.
+- Includes a **Clear** button to reset all fields.
     
-- 💾 Optional download as `.md` file.
+- Optional download as `.md` file.
     
-- 🛠️ Simple HTML/CSS/JS—no frameworks, libraries, or back-end.
+- Simple HTML/CSS/JS—no frameworks, libraries, or back-end.
     
 
 ---
 
-## 📦 How to Use
+## How to Use
 
 1. **Clone or Download the Repository:**
     
     bash
     
-    CopyEdit
     
     `git clone https://github.com/DevMoraSamuel/DaggerheartStatsBlocks.git`
     
@@ -74,7 +73,7 @@ DaggerheartStatsBlocks/
 # This file`
 ```
 
-## ✅ Example Output
+## Example Output
 
 **Adversary Example:**
 
@@ -99,19 +98,19 @@ Daggers (Melee) — 1d8+1 physical damage
 
 ---
 
-## 🤝 Contributions
+## Contributions
 
 Feel free to open issues or submit pull requests if you'd like to improve the layout, add templates, or enhance usability.
 
 ---
 
-## ⚖️ License
+## License
 
 This project is licensed under the **MIT License**
 
 ---
 
-## 🎲 Inspired by
+## Inspired by
 
 [Daggerheart](https://daggerheart.com/), by Darrington Press.
 
