@@ -30,3 +30,19 @@ document.addEventListener("DOMContentLoaded", () => {
   // Initial state
   showAdversary();
 });
+
+// Reset scroll position on page refresh or unload
+window.addEventListener("beforeunload", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "auto", // Using 'auto' instead of 'smooth' for refresh
+  });
+});
+
+// Ensure we're at top when page loads
+window.addEventListener("load", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "auto",
+  });
+});
