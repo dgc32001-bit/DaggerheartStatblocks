@@ -224,3 +224,101 @@ select#adv-type {
     background-color: #cc0000;
     cursor: pointer;
 }
+
+.mode-toggle {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+  overflow: hidden;
+  margin: 1.5rem auto;
+  font-weight: bold;
+  text-align: center;
+}
+
+.mode-btn {
+  flex: 1;
+  padding: 0.8rem 1.2rem;
+  font-size: 1.1rem;
+  cursor: pointer;
+  background-color: #fff;
+  color: #000;
+  border: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mode-btn.active {
+  background-color: #00aaff;
+  color: white;
+}
+
+.mode-btn:not(:last-child) {
+  border-right: 2px solid #000;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .mode-toggle {
+    border-color: #444;
+  }
+
+  .mode-btn {
+    background-color: #1a1a1a;
+    color: #eee;
+  }
+
+  .mode-btn.active {
+    background-color: #007acc;
+    color: #fff;
+  }
+
+  .mode-btn:not(:last-child) {
+    border-color: #555;
+  }
+}
+
+.weapon-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.weapon-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.weapon-row input,
+.weapon-row select {
+  flex: 1 1 18%;
+  min-width: 100px;
+  padding: 0.5rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  background-color: #fffefb;
+  color: #1f1f1f;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.weapon-row select {
+  padding-right: 1.5rem;
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  appearance: none;
+}
+
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .weapon-row input,
+  .weapon-row select {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+    border-color: #555;
+  }
+}
+

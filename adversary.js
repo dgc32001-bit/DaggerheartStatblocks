@@ -20,6 +20,10 @@ function buildAdversary() {
   const atkDesc = get("attack-desc");
   const atkDist = get("attack-distance");
   const atkDmg = get("attack-damage");
+  let dmgType = get("attack-damage-type");
+
+  // Format damage type (uppercase fallback)
+  dmgType = dmgType ? dmgType.toUpperCase() : "";
 
   let md =
     `## ${name}\n\n` +
@@ -28,20 +32,22 @@ function buildAdversary() {
     `*${desc}*  \n\n` +
     `**Motives & Tactics:** ${motives}  \n\n` +
     `**Difficulty:** ${difficulty} | **Thresholds:** ${thresholds} | **HP:** ${hp} | **Stress:** ${stress}  \n` +
-    `**ATK:** ${atkMod} | **${atkDesc}:** ${atkDist} | ${atkDmg}  \n` +
+    `**ATK:** ${atkMod} | **${atkDesc}:** ${atkDist} | ${atkDmg} ${dmgType}  \n` +
     `**Experience:** ${experience}  \n---\n\n`;
 
-  if (featureCount) {
-    md += `### FEATURES\n\n`;
-    for (let i = 1; i <= featureCount; i++) {
-      const title = get(`feature-title-${i}`);
-      const ftype = get(`feature-type-${i}`);
-      const descF = get(`feature-desc-${i}`);
-      if (title || descF) {
-        md += `**${title} - ${ftype}:** ${descF}\n\n`;
-      }
+  let featuresMarkdown = "";
+
+  for (let i = 1; i <= featureCount; i++) {
+    const title = get(`feature-title-${i}`);
+    const ftype = get(`feature-type-${i}`);
+    const descF = get(`feature-desc-${i}`);
+    if (title || descF) {
+      featuresMarkdown += `**${title} - ${ftype}:** ${descF}\n\n`;
     }
-    md += `---\n`;
+  }
+
+  if (featuresMarkdown.trim() !== "") {
+    md += `### FEATURES\n\n` + featuresMarkdown + `---\n`;
   }
 
   return md;
@@ -80,10 +86,11 @@ document.addEventListener("DOMContentLoaded", () => {
     featuresDiv.appendChild(div);
   }
 
-  // Seed first block
+  // Initial seed
   addBtn.addEventListener("click", addFeature);
   addFeature();
 
+  // Generate button to build the adversary markdown
   genBtn.addEventListener("click", () => {
     outputEl.textContent = buildAdversary();
     setTimeout(() => {
@@ -91,6 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 50);
   });
 
+  // Clear button to reset form and output
   clearBtn.addEventListener("click", () => {
     featuresDiv.innerHTML = "";
     featureCount = 0;
@@ -106,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const link = document.createElement("a");
     link.download = `adversary_${Date.now()}.md`;
     link.href = URL.createObjectURL(blob);
-    link.click();
+    link.click(); // Trigger download
     URL.revokeObjectURL(link.href);
   });
 });

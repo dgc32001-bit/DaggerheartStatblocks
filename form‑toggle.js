@@ -1,22 +1,32 @@
-// form-toggle.js
 document.addEventListener("DOMContentLoaded", () => {
-  const modeSelect = document.getElementById("mode");
-  const adversaryForm = document.getElementById("adversaryForm");
-  const environmentForm = document.getElementById("environmentForm");
+  const advForm = document.getElementById("adversaryForm");
+  const envForm = document.getElementById("environmentForm");
+  const output = document.getElementById("output");
 
-  function update() {
-    adversaryForm.style.display =
-      modeSelect.value === "adversary" ? "block" : "none";
-    environmentForm.style.display =
-      modeSelect.value === "environment" ? "block" : "none";
-    document.getElementById("output").textContent = "";
+  const advBtn = document.getElementById("toggleAdversary");
+  const envBtn = document.getElementById("toggleEnvironment");
+
+  function showAdversary() {
+    advBtn.classList.add("active");
+    envBtn.classList.remove("active");
+    advForm.style.display = "block";
+    envForm.style.display = "none";
+    output.textContent = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  modeSelect.addEventListener("change", update);
-  update(); // initial
-});
+  function showEnvironment() {
+    envBtn.classList.add("active");
+    advBtn.classList.remove("active");
+    advForm.style.display = "none";
+    envForm.style.display = "block";
+    output.textContent = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 
-// Reset scroll position when leaving/refreshing page
-window.addEventListener("beforeunload", () => {
-  window.scrollTo(0, 0);
+  advBtn.addEventListener("click", showAdversary);
+  envBtn.addEventListener("click", showEnvironment);
+
+  // Initial state
+  showAdversary();
 });

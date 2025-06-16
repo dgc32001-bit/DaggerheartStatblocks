@@ -22,12 +22,12 @@
   <div class="container">
     <h1>Daggerheart Stat Block Generator</h1>
 
-    <!-- MODE SELECTOR -->
-    <label for="mode">Choose Stat Block Type</label>
-    <select id="mode" class="form-control">
-      <option value="adversary">Adversary</option>
-      <option value="environment">Environment</option>
-    </select>
+    <!-- MODE TOGGLE BAR -->
+    <div class="mode-toggle">
+      <button id="toggleAdversary" class="mode-btn active">Adversary</button>
+      <button id="toggleEnvironment" class="mode-btn">Environment</button>
+    </div>
+
 
     <!-- ADVERSARY FORM -->
     <form id="adversaryForm" class="form-section">
@@ -78,13 +78,30 @@
       <label for="stress">Stress</label>
       <input type="number" id="stress" placeholder="e.g. 3" />
 
-      <label for="attack">Attack Modifier &amp; Standard Attack</label>
-      <div class="stat-row">
-        <input type="text" id="attack" placeholder="e.g. +1" class="stat-group" />
-        <input type="text" id="attack-desc" placeholder="e.g. Daggers" class="stat-group" />
-        <input type="text" id="attack-distance" placeholder="e.g. Melee" class="stat-group" />
-        <input type="text" id="attack-damage" placeholder="e.g. 1d8+1" class="stat-group" />
+      <label for="attack">Attack Modifier & Standard Attack</label>
+      <div class="weapon-row">
+        <input type="text" id="attack" placeholder="e.g. +1" title="Attack Modifier" />
+        <input type="text" id="attack-desc" placeholder="e.g. Daggers" title="Weapon Name" />
+
+        <select id="attack-distance" title="Range">
+          <option value="" disabled selected>Select Range</option>
+          <option>Melee</option>
+          <option>Very Close</option>
+          <option>Close</option>
+          <option>Far</option>
+          <option>Very Far</option>
+          <option>Out of range</option>
+        </select>
+
+        <input type="text" id="attack-damage" placeholder="e.g. 1d8+1" title="Damage Dice" />
+
+        <select id="attack-damage-type" title="Damage Type">
+          <option value="phy">Phy</option>
+          <option value="mag">Mag</option>
+        </select>
       </div>
+
+
 
       <div id="features"></div>
       <button type="button" id="addFeature">+ Add Feature</button>
