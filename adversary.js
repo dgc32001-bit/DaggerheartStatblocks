@@ -11,7 +11,7 @@ function buildAdversary() {
   const type = get("adv-type");
   const desc = get("description");
   const motives = get("motives");
-  const experience = get("experience");
+  const experience = get("adversary-experience") || get("experience");
   const difficulty = get("difficulty");
   const thresholds = get("thresholds");
   const hp = get("hp");
@@ -32,8 +32,11 @@ function buildAdversary() {
     `*${desc}*  \n\n` +
     `**Motives & Tactics:** ${motives}  \n\n` +
     `**Difficulty:** ${difficulty} | **Thresholds:** ${thresholds} | **HP:** ${hp} | **Stress:** ${stress}  \n` +
-    `**ATK:** ${atkMod} | **${atkDesc}:** ${atkDist} | ${atkDmg} ${dmgType}  \n` +
-    `**Experience:** ${experience}  \n---\n\n`;
+    `**ATK:** ${atkMod} | **${atkDesc}:** ${atkDist} | ${atkDmg} ${dmgType}  \n`;
+
+  if (experience) {
+    md += `**Experience:** ${experience}  \n---\n\n`;
+  }
 
   let featuresMarkdown = "";
 
