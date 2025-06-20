@@ -66,14 +66,6 @@ DaggerheartTrpgStatsBlock/
 2. Open `index.html` in a modern browser
 3. No build process or dependencies required
 
-### File Descriptions
-
-- **index.html**: Contains form structures and layout
-- **styles.css**: Handles styling and dark theme
-- **script.js**: Core functionality and adversary form logic
-- **environment.js**: Environment form specific logic
-- **form-toggle.js**: Handles form switching and scroll behavior
-
 ## Usage
 
 1. Choose form type (Adversary/Environment)
