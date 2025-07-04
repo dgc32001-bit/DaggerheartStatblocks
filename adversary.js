@@ -11,7 +11,7 @@ function buildAdversary() {
   const type = get("adv-type");
   const desc = get("description");
   const motives = get("motives");
-  const experience = get("adversary-experience") || get("experience");
+  const experience = get("adversary-experience");
   const difficulty = get("difficulty");
   const thresholds = get("thresholds");
   const hp = get("hp");
