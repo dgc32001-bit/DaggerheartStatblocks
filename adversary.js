@@ -28,14 +28,14 @@ function buildAdversary() {
   let md =
     `## ${name}\n\n` +
     `**Tier:** ${tier}  \n` +
-    `**Type:** ${type}  \n\n` +
+    `**Type:** #${type}  \n\n` +
     `*${desc}*  \n\n` +
     `**Motives & Tactics:** ${motives}  \n\n` +
     `**Difficulty:** ${difficulty} | **Thresholds:** ${thresholds} | **HP:** ${hp} | **Stress:** ${stress}  \n` +
     `**ATK:** ${atkMod} | **${atkDesc}:** ${atkDist} | ${atkDmg} ${dmgType}  \n`;
 
   if (experience) {
-    md += `**Experience:** ${experience}  \n---\n\n`;
+    md += `**Experience:** ${experience}  \n\n`;
   }
 
   let featuresMarkdown = "";
@@ -50,7 +50,7 @@ function buildAdversary() {
   }
 
   if (featuresMarkdown.trim() !== "") {
-    md += `### FEATURES\n\n` + featuresMarkdown + `---\n`;
+    md += `**FEATURES**\n\n` + featuresMarkdown + `---\n`;
   }
 
   return md;
