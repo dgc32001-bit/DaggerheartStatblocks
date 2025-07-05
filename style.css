@@ -336,7 +336,7 @@ select#adv-type {
   color: #fff;
   font-weight: bold;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: color 0.2s;
 }
 
 .copy-actions button:hover {
@@ -345,11 +345,11 @@ select#adv-type {
 
 @media (prefers-color-scheme: dark) {
   .copy-actions button {
-    background: #005fa3;
+    background: #0078d4;
     color: #fff;
   }
   .copy-actions button:hover {
-    background: #0078d4;
+    background: #005fa3;
   }
 }
 
