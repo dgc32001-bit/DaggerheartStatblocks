@@ -120,4 +120,22 @@ document.addEventListener("DOMContentLoaded", () => {
     link.click(); // Trigger download
     URL.revokeObjectURL(link.href);
   });
+
+  const copyBtn = document.getElementById("copyMarkdown");
+  const output = document.getElementById("output");
+  if (copyBtn && output) {
+    copyBtn.addEventListener("click", () => {
+      // Use navigator clipboard API
+      navigator.clipboard
+        .writeText(output.textContent)
+        .then(() => {
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => (copyBtn.textContent = "Copy Markdown"), 1200);
+        })
+        .catch(() => {
+          copyBtn.textContent = "Failed to copy";
+          setTimeout(() => (copyBtn.textContent = "Copy Markdown"), 1200);
+        });
+    });
+  }
 });

@@ -322,3 +322,34 @@ select#adv-type {
   }
 }
 
+.copy-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5em;
+}
+
+.copy-actions button {
+  padding: 0.5em 1em;
+  border-radius: 4px;
+  border: none;
+  background: #0078d4;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.copy-actions button:hover {
+  background: #005fa3;
+}
+
+@media (prefers-color-scheme: dark) {
+  .copy-actions button {
+    background: #005fa3;
+    color: #fff;
+  }
+  .copy-actions button:hover {
+    background: #0078d4;
+  }
+}
+
