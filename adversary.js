@@ -27,7 +27,7 @@ function buildAdversary() {
 
   let md =
     `## ${name}\n\n` +
-    `**Tier:** ${tier}  \n` +
+    `**Tier:** #${tier}  \n` +
     `**Type:** #${type}  \n\n` +
     `*${desc}*  \n\n` +
     `**Motives & Tactics:** ${motives}  \n\n` +
